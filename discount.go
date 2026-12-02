@@ -64,11 +64,11 @@ func ApplyDiscount(ctx context.Context, original Money, rate DiscountRate, mode 
 	if err != nil {
 		return DiscountResult{}, err
 	}
-	discount, rounding, err := exact.Round(original.context, mode)
+	discount, rounding, err := exact.Round(original.context, mode) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 	if err != nil {
 		return DiscountResult{}, err
 	}
-	final := mustInvariant(original.Sub(discount))
+	final := mustInvariant(original.Sub(discount)) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 
 	return DiscountResult{
 		original: original,

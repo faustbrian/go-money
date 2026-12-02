@@ -36,7 +36,7 @@ func ParseRate(input string) (Rate, error) {
 func ParseRateWithMaximum(input, maximum string) (Rate, error) {
 	value, err := parseRateValue(input)
 	if err != nil {
-		return Rate{}, fmt.Errorf("%w: %v", ErrInvalidRate, err)
+		return Rate{}, fmt.Errorf("%w: %v", ErrInvalidRate, err) //nolint:errorlint // parse errors are diagnostic text by contract, not wrapped identities.
 	}
 	bound, err := parseRateValue(maximum)
 	if err != nil || bound.Sign() <= 0 {

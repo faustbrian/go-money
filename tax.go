@@ -68,11 +68,11 @@ func AddTax(ctx context.Context, net Money, rate TaxRate, mode gomath.RoundingMo
 	if err != nil {
 		return TaxResult{}, err
 	}
-	tax, rounding, err := exact.Round(net.context, mode)
+	tax, rounding, err := exact.Round(net.context, mode) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 	if err != nil {
 		return TaxResult{}, err
 	}
-	gross, err := net.Add(tax)
+	gross, err := net.Add(tax) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 	if err != nil {
 		return TaxResult{}, err
 	}
@@ -107,11 +107,11 @@ func ExtractTax(ctx context.Context, gross Money, rate TaxRate, mode gomath.Roun
 		return TaxResult{}, fmt.Errorf("money: extract tax: %w", err)
 	}
 	exact := RationalMoney{amount: netRational, currency: gross.currency, source: gross.context}
-	net, rounding, err := exact.Round(gross.context, mode)
+	net, rounding, err := exact.Round(gross.context, mode) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 	if err != nil {
 		return TaxResult{}, err
 	}
-	tax := mustInvariant(gross.Sub(net))
+	tax := mustInvariant(gross.Sub(net)) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 
 	return TaxResult{net: net, tax: tax, gross: gross, rounding: rounding}, nil
 }

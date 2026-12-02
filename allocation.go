@@ -82,7 +82,7 @@ func (money Money) EqualSplit(ctx context.Context, count int) (AllocationResult,
 				return AllocationResult{}, fmt.Errorf("money: distribute remainder: %w", err)
 			}
 		}
-		parts[index], err = FromMinorUnits(units, money.currency, money.context)
+		parts[index], err = FromMinorUnits(units, money.currency, money.context) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 		if err != nil {
 			return AllocationResult{}, err
 		}
@@ -183,7 +183,7 @@ func (money Money) Allocate(ctx context.Context, ratios []integer.Integer) (Allo
 		if total.Sign() == -1 {
 			partUnits = partUnits.Neg()
 		}
-		parts[index], err = FromMinorUnits(partUnits, money.currency, money.context)
+		parts[index], err = FromMinorUnits(partUnits, money.currency, money.context) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 		if err != nil {
 			return AllocationResult{}, err
 		}
