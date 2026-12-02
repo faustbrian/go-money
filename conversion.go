@@ -116,7 +116,7 @@ func Convert(ctx context.Context, source Money, rate ExchangeRate, target Contex
 		return ConversionResult{}, fmt.Errorf("money: convert: %w", err)
 	}
 	exact := RationalMoney{amount: converted, currency: rate.quote, source: source.context}
-	value, rounding, err := exact.Round(target, mode)
+	value, rounding, err := exact.Round(target, mode) //nolint:contextcheck // this callee is bounded, context-free arithmetic whose public signature takes no context.
 	if err != nil {
 		return ConversionResult{}, err
 	}

@@ -88,7 +88,7 @@ func TestEncodingInternalInvariantsAndDelimiterValidation(t *testing.T) {
 func TestDecoderBoundsAndNestedTraversalAreExact(t *testing.T) {
 	t.Parallel()
 
-	if _, err := UnmarshalJSON(nil); err != ErrInvalidEncoding {
+	if _, err := UnmarshalJSON(nil); err != ErrInvalidEncoding { //nolint:errorlint // the direct sentinel identity is the asserted contract
 		t.Fatalf("UnmarshalJSON(nil) error = %#v, want direct sentinel", err)
 	}
 
@@ -123,7 +123,7 @@ func TestDecoderBoundsAndNestedTraversalAreExact(t *testing.T) {
 	if _, err := decodeContext(wireContext{
 		Kind:  "default",
 		Scale: defaultContext.Scale() + 1,
-	}, euro); err != ErrInvalidEncoding {
+	}, euro); err != ErrInvalidEncoding { //nolint:errorlint // the direct sentinel identity is the asserted contract
 		t.Fatalf("decodeContext(mismatched default scale) error = %#v", err)
 	}
 
