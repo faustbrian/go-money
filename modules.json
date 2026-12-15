@@ -204,8 +204,7 @@
       "tag_prefix": "benchmarks/comparison/v",
       "owned_dependencies": [
         "github.com/faustbrian/go-money/v3",
-        "github.com/faustbrian/go-international/v5",
-        "github.com/faustbrian/go-math"
+        "github.com/faustbrian/go-international/v5"
       ],
       "reverse_owned_dependencies": [],
       "external_runtime_dependencies": [
