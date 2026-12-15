@@ -3,6 +3,15 @@
 All notable changes follow Keep a Changelog conventions. Compatibility follows
 semantic versioning after the first tagged release.
 
+## Unreleased
+
+### Changed
+
+- Move the govalues/money and Rhymond/go-money benchmarks and differential
+  tests into the non-releasable `benchmarks/comparison` module. The money
+  module no longer requires either library, so consumers no longer get them
+  in their module graph. No import path or API changes.
+
 ## 3.0.0 - 2026-10-23
 
 ### Changed
