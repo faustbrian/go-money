@@ -192,7 +192,7 @@
       "module_path": "github.com/faustbrian/go-money/benchmarks/comparison",
       "go_version": "1.27.0",
       "packages": [],
-      "purpose": "This non-releasable module isolates comparison dependencies from the public money module. It benchmarks EUR addition against govalues/money and Rhymond/go-money and runs the differential tests against both.",
+      "purpose": "This non-releasable module isolates comparison dependencies from the public money module. It benchmarks EUR addition against govalues/money and Rhymond/go-money and recomputes the recorded peer results that the money module's differential tests compare against.",
       "lifecycle": "internal",
       "kind": "benchmark harness",
       "releasable": false,

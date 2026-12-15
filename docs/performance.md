@@ -20,8 +20,9 @@ repository root with
 `go test -run '^$' -bench . -benchmem ./benchmarks/comparison/...`.
 
 The ordinary test suite separately compares signed fixed-scale addition,
-subtraction, equal splits, and currency-mismatch rejection with both mature
-packages. Weighted allocation and cash-rounding policies use independent
+subtraction, equal splits, and currency-mismatch rejection with the recorded
+results of both mature packages in `testdata/maintained_peers.json`, which the
+comparison module recomputes with the live libraries. Weighted allocation and cash-rounding policies use independent
 conservation and hand-calculated matrices because those policies are not
 identical across packages.
 
