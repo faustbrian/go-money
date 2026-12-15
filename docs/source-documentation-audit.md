@@ -42,13 +42,14 @@ are listed as coverage evidence, not public library APIs.
 | `bag_test.go` | `money` | tests | `TestNewMoneyBagRejectsExcessiveInputValues`, `TestNewMoneyBagAcceptsExactInputLimitAndConservesTotal`, `TestMoneyBagCombinesOnlyIdenticalCurrencyAndContexts` |
 | `benchmark_test.go` | `money` | tests | `BenchmarkExactAdd`, `BenchmarkRejectOversizedTypedInputs` |
 | `benchmarks/comparison/benchmark_test.go` | `comparison_test` | tests | `BenchmarkExactAdd`, `BenchmarkGovaluesAdd`, `BenchmarkRhymondAdd` |
-| `benchmarks/comparison/differential_test.go` | `comparison_test` | tests | `TestFixedScaleArithmeticMatchesMatureImplementations`, `TestEqualSplitMatchesMatureImplementationsAcrossSigns`, `TestCurrencyMismatchMatchesMatureImplementations` |
+| `benchmarks/comparison/differential_test.go` | `comparison_test` | tests | `TestMaintainedPeerResultsMatchGovaluesAndRhymond` |
 | `concurrency_test.go` | `money_test` | tests | `TestSharedValuesAndFormattersAreRaceSafe` |
 | `context.go` | `money` | API and implementation | `MaxScale`, `MaxCashStep`, `ContextDefault`, `ContextCustom`, `ContextCash`, `ContextAutomatic`, `ContextKind`, `Context`, `DefaultContext`, `CustomContext`, `CashContext`, `AutomaticContext`, `Scale`, `Kind`, `CashStep`, `IsZero` |
 | `context_test.go` | `money` | tests | `TestDefaultContextUsesAuthoritativeCurrencyMinorUnits`, `TestExplicitContextsValidateTheirBounds` |
 | `contracts_internal_test.go` | `money` | tests | `TestMoneyZeroValuesAndOperationErrorsAreExplicit`, `TestAmountAndMoneyArithmeticEnforceOutputBounds`, `TestAllocationRejectsInvalidWorkAndKeepsBagAliasesPrivate`, `TestRateRationalAndConversionErrorContracts`, `TestTaxAndDiscountAccessorsAndInvalidInputs`, `TestCancellationPropagatesFromEveryBoundedArithmeticStage`, `TestAllocatePreservesCancellationDuringTypedRatioAdmission`, `TestCorruptInternalValuesFailClosedAtEveryNumericBoundary`, `TestInternalInvariantAssertionsFailClosed`, `Deadline`, `Done`, `Value`, `Err` |
 | `conversion.go` | `money` | API and implementation | `MaxRateSourceBytes`, `ExchangeRate`, `ConversionResult`, `NewExchangeRate`, `Base`, `Quote`, `Exact`, `ObservedAt`, `Source`, `Source`, `Converted`, `Rate`, `Rounding`, `Convert` |
 | `conversion_test.go` | `money` | tests | `TestConversionRequiresInjectedAttributedExactRate` |
+| `differential_test.go` | `money` | tests | `TestFixedScaleArithmeticMatchesMatureImplementations`, `TestEqualSplitMatchesMatureImplementationsAcrossSigns`, `TestCurrencyMismatchMatchesMatureImplementations` |
 | `discount.go` | `money` | API and implementation | `DiscountRate`, `DiscountResult`, `ParseDiscountRate`, `Rate`, `Original`, `Discount`, `Final`, `Rounding`, `ApplyDiscount` |
 | `discount_test.go` | `money` | tests | `TestDiscountRoundsTheComponentAndConservesTheOriginal` |
 | `doc.go` | `money` | API and implementation |  |
