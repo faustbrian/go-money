@@ -52,7 +52,7 @@ use it when binary floating-point inputs or implicit rounding are required.
 ## Install
 
 ```sh
-go get github.com/faustbrian/go-money/v3@v3.0.0
+go get github.com/faustbrian/go-money/v3@v3.0.1
 ```
 
 The v3 module uses `github.com/faustbrian/go-money/v3` and International v5
