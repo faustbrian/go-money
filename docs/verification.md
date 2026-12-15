@@ -20,7 +20,10 @@ Go or tooling bootstrap. Required fails unless both it and shared CI succeed.
 or release qualification:
 
 - `golib check`: unit, matrix, property, official-currency, SQL, JSON, and
-  differential tests against `govalues/money` and `Rhymond/money`.
+  differential tests against `govalues/money` and `Rhymond/money` results
+  recorded in `testdata/maintained_peers.json`. The non-releasable
+  `benchmarks/comparison` module recomputes every recorded result with the
+  live libraries and fails when they differ.
 - exact 100% production statement coverage with no threshold rounding or
   aggregate masking.
 - race checks for shared immutable values and formatter concurrency.

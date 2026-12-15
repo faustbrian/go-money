@@ -40,7 +40,9 @@ are listed as coverage evidence, not public library APIs.
 | `amount_test.go` | `money` | tests | `TestAmountIsAnExactBoundedDecimalDomainValue` |
 | `bag.go` | `money` | API and implementation | `MaxMoneyBagEntries`, `MoneyBag`, `NewMoneyBag`, `Add`, `Values`, `Get` |
 | `bag_test.go` | `money` | tests | `TestNewMoneyBagRejectsExcessiveInputValues`, `TestNewMoneyBagAcceptsExactInputLimitAndConservesTotal`, `TestMoneyBagCombinesOnlyIdenticalCurrencyAndContexts` |
-| `benchmark_test.go` | `money` | tests | `BenchmarkExactAdd`, `BenchmarkGovaluesAdd`, `BenchmarkRhymondAdd`, `BenchmarkRejectOversizedTypedInputs` |
+| `benchmark_test.go` | `money` | tests | `BenchmarkExactAdd`, `BenchmarkRejectOversizedTypedInputs` |
+| `benchmarks/comparison/benchmark_test.go` | `comparison_test` | tests | `BenchmarkExactAdd`, `BenchmarkGovaluesAdd`, `BenchmarkRhymondAdd` |
+| `benchmarks/comparison/differential_test.go` | `comparison_test` | tests | `TestMaintainedPeerResultsMatchGovaluesAndRhymond` |
 | `concurrency_test.go` | `money_test` | tests | `TestSharedValuesAndFormattersAreRaceSafe` |
 | `context.go` | `money` | API and implementation | `MaxScale`, `MaxCashStep`, `ContextDefault`, `ContextCustom`, `ContextCash`, `ContextAutomatic`, `ContextKind`, `Context`, `DefaultContext`, `CustomContext`, `CashContext`, `AutomaticContext`, `Scale`, `Kind`, `CashStep`, `IsZero` |
 | `context_test.go` | `money` | tests | `TestDefaultContextUsesAuthoritativeCurrencyMinorUnits`, `TestExplicitContextsValidateTheirBounds` |

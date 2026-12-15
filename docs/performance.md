@@ -14,9 +14,15 @@ allocations for `money`, 12 ns/op and zero allocations for `govalues/money`,
 and 337 ns/op and two allocations for `Rhymond/money`. These figures are not
 portable performance promises.
 
+The peer benchmarks live in the non-releasable `benchmarks/comparison` module,
+so go-money consumers do not inherit either peer library. Run them from the
+repository root with
+`go test -run '^$' -bench . -benchmem ./benchmarks/comparison/...`.
+
 The ordinary test suite separately compares signed fixed-scale addition,
-subtraction, equal splits, and currency-mismatch rejection with both mature
-packages. Weighted allocation and cash-rounding policies use independent
+subtraction, equal splits, and currency-mismatch rejection with the recorded
+results of both mature packages in `testdata/maintained_peers.json`, which the
+comparison module recomputes with the live libraries. Weighted allocation and cash-rounding policies use independent
 conservation and hand-calculated matrices because those policies are not
 identical across packages.
 

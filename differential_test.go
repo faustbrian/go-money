@@ -2,57 +2,89 @@ package money
 
 import (
 	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
 
-	rhymond "github.com/Rhymond/go-money"
 	"github.com/faustbrian/go-international/v5/currency"
 	"github.com/faustbrian/go-math/integer"
-	govalues "github.com/govalues/money"
 )
+
+// maintainedPeerResult is one govalues/money or Rhymond/go-money result in
+// EUR minor units, recorded in testdata/maintained_peers.json. The
+// benchmarks/comparison module recomputes every row with the live libraries,
+// so the money module itself does not depend on them.
+type maintainedPeerResult struct {
+	Peer      string  `json:"peer"`
+	Operation string  `json:"operation"`
+	Left      int64   `json:"left,omitempty"`
+	Right     int64   `json:"right,omitempty"`
+	Total     int64   `json:"total,omitempty"`
+	Count     int     `json:"count,omitempty"`
+	Units     []int64 `json:"units,omitempty"`
+	Rejected  bool    `json:"rejected,omitempty"`
+}
+
+func maintainedPeerResults(t *testing.T, operations ...string) []maintainedPeerResult {
+	t.Helper()
+	encoded, err := os.ReadFile(filepath.Join("testdata", "maintained_peers.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var all []maintainedPeerResult
+	if err := json.Unmarshal(encoded, &all); err != nil {
+		t.Fatal(err)
+	}
+	wanted := map[string]bool{}
+	for _, operation := range operations {
+		wanted[operation] = true
+	}
+	var results []maintainedPeerResult
+	peers := map[string]int{}
+	for _, result := range all {
+		if wanted[result.Operation] {
+			results = append(results, result)
+			peers[result.Peer]++
+		}
+	}
+	if peers["govalues"] == 0 || peers["govalues"] != peers["rhymond"] {
+		t.Fatalf("recorded %v results = %v, want equal non-zero govalues and rhymond counts", operations, peers)
+	}
+	return results
+}
 
 func TestFixedScaleArithmeticMatchesMatureImplementations(t *testing.T) {
 	t.Parallel()
 
 	euro, _ := currency.Parse("EUR")
 	monetaryContext, _ := DefaultContext(euro)
-	for leftUnits := int64(-200); leftUnits <= 200; leftUnits += 17 {
-		for rightUnits := int64(-200); rightUnits <= 200; rightUnits += 19 {
-			left, _ := FromMinorUnits(integer.New(leftUnits), euro, monetaryContext)
-			right, _ := FromMinorUnits(integer.New(rightUnits), euro, monetaryContext)
-			govaluesLeft, _ := govalues.ParseAmount("EUR", decimalTextFromMinor(integer.New(leftUnits).String(), 2))
-			govaluesRight, _ := govalues.ParseAmount("EUR", decimalTextFromMinor(integer.New(rightUnits).String(), 2))
-			rhymondLeft := rhymond.New(leftUnits, rhymond.EUR)
-			rhymondRight := rhymond.New(rightUnits, rhymond.EUR)
-
-			localSum, localErr := left.Add(right)
-			govaluesSum, govaluesErr := govaluesLeft.Add(govaluesRight)
-			rhymondSum, rhymondErr := rhymondLeft.Add(rhymondRight)
-			assertDifferentialUnits(
-				t,
-				"add",
-				leftUnits+rightUnits,
-				localSum,
-				localErr,
-				govaluesSum,
-				govaluesErr,
-				rhymondSum,
-				rhymondErr,
-			)
-
-			localDifference, localErr := left.Sub(right)
-			govaluesDifference, govaluesErr := govaluesLeft.Sub(govaluesRight)
-			rhymondDifference, rhymondErr := rhymondLeft.Subtract(rhymondRight)
-			assertDifferentialUnits(
-				t,
-				"subtract",
-				leftUnits-rightUnits,
-				localDifference,
-				localErr,
-				govaluesDifference,
-				govaluesErr,
-				rhymondDifference,
-				rhymondErr,
-			)
+	results := maintainedPeerResults(t, "add", "subtract")
+	if len(results) != 4*24*22 {
+		t.Fatalf("recorded arithmetic results = %d, want %d", len(results), 4*24*22)
+	}
+	for _, peer := range results {
+		left, _ := FromMinorUnits(integer.New(peer.Left), euro, monetaryContext)
+		right, _ := FromMinorUnits(integer.New(peer.Right), euro, monetaryContext)
+		var local Money
+		var err error
+		want := peer.Left + peer.Right
+		if peer.Operation == "subtract" {
+			local, err = left.Sub(right)
+			want = peer.Left - peer.Right
+		} else {
+			local, err = left.Add(right)
+		}
+		if err != nil {
+			t.Fatalf("%s(%d, %d): %v", peer.Operation, peer.Left, peer.Right, err)
+		}
+		localUnits, err := local.MinorUnits()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(peer.Units) != 1 || peer.Units[0] != want || localUnits.String() != integer.New(want).String() {
+			t.Fatalf("%s(%d, %d) = %s, %s %v; want %d",
+				peer.Operation, peer.Left, peer.Right, localUnits, peer.Peer, peer.Units, want)
 		}
 	}
 }
@@ -62,34 +94,25 @@ func TestEqualSplitMatchesMatureImplementationsAcrossSigns(t *testing.T) {
 
 	euro, _ := currency.Parse("EUR")
 	monetaryContext, _ := DefaultContext(euro)
-	for totalUnits := int64(-40); totalUnits <= 40; totalUnits++ {
-		for count := 1; count <= 9; count++ {
-			local, _ := FromMinorUnits(integer.New(totalUnits), euro, monetaryContext)
-			localParts, localErr := local.EqualSplit(context.Background(), count)
-			govaluesTotal, _ := govalues.ParseAmount(
-				"EUR",
-				decimalTextFromMinor(integer.New(totalUnits).String(), 2),
-			)
-			govaluesParts, govaluesErr := govaluesTotal.Split(count)
-			rhymondParts, rhymondErr := rhymond.New(totalUnits, rhymond.EUR).Split(count)
-			if localErr != nil || govaluesErr != nil || rhymondErr != nil {
-				t.Fatalf("split(%d, %d) errors = %v, %v, %v", totalUnits, count, localErr, govaluesErr, rhymondErr)
-			}
-			parts := localParts.Parts()
-			for index := range parts {
-				localUnits, _ := parts[index].MinorUnits()
-				govaluesUnits, ok := govaluesParts[index].MinorUnits()
-				if !ok || localUnits.String() != integer.New(govaluesUnits).String() || localUnits.String() != integer.New(rhymondParts[index].Amount()).String() {
-					t.Fatalf(
-						"split(%d, %d)[%d] = %s, %d, %d",
-						totalUnits,
-						count,
-						index,
-						localUnits,
-						govaluesUnits,
-						rhymondParts[index].Amount(),
-					)
-				}
+	results := maintainedPeerResults(t, "split")
+	if len(results) != 2*81*9 {
+		t.Fatalf("recorded split results = %d, want %d", len(results), 2*81*9)
+	}
+	for _, peer := range results {
+		total, _ := FromMinorUnits(integer.New(peer.Total), euro, monetaryContext)
+		split, err := total.EqualSplit(context.Background(), peer.Count)
+		if err != nil {
+			t.Fatalf("split(%d, %d): %v", peer.Total, peer.Count, err)
+		}
+		parts := split.Parts()
+		if len(parts) != len(peer.Units) {
+			t.Fatalf("split(%d, %d) has %d parts, %s has %d", peer.Total, peer.Count, len(parts), peer.Peer, len(peer.Units))
+		}
+		for index, part := range parts {
+			localUnits, _ := part.MinorUnits()
+			if localUnits.String() != integer.New(peer.Units[index]).String() {
+				t.Fatalf("split(%d, %d)[%d] = %s, %s %d",
+					peer.Total, peer.Count, index, localUnits, peer.Peer, peer.Units[index])
 			}
 		}
 	}
@@ -107,44 +130,9 @@ func TestCurrencyMismatchMatchesMatureImplementations(t *testing.T) {
 	if _, err := euros.Add(dollars); err == nil {
 		t.Fatal("money accepted cross-currency addition")
 	}
-	govaluesEuro, _ := govalues.ParseAmount("EUR", "1.00")
-	govaluesDollar, _ := govalues.ParseAmount("USD", "1.00")
-	if _, err := govaluesEuro.Add(govaluesDollar); err == nil {
-		t.Fatal("govalues/money accepted cross-currency addition")
-	}
-	if _, err := rhymond.New(100, rhymond.EUR).Add(rhymond.New(100, rhymond.USD)); err == nil {
-		t.Fatal("Rhymond/money accepted cross-currency addition")
-	}
-}
-
-func assertDifferentialUnits(
-	t *testing.T,
-	operation string,
-	want int64,
-	local Money,
-	localErr error,
-	govaluesAmount govalues.Amount,
-	govaluesErr error,
-	rhymondAmount *rhymond.Money,
-	rhymondErr error,
-) {
-	t.Helper()
-	if localErr != nil || govaluesErr != nil || rhymondErr != nil {
-		t.Fatalf("%s errors = %v, %v, %v", operation, localErr, govaluesErr, rhymondErr)
-	}
-	localUnits, err := local.MinorUnits()
-	if err != nil {
-		t.Fatal(err)
-	}
-	govaluesUnits, ok := govaluesAmount.MinorUnits()
-	if !ok || localUnits.String() != integer.New(want).String() || govaluesUnits != want || rhymondAmount.Amount() != want {
-		t.Fatalf(
-			"%s units = %s, %d, %d; want %d",
-			operation,
-			localUnits,
-			govaluesUnits,
-			rhymondAmount.Amount(),
-			want,
-		)
+	for _, peer := range maintainedPeerResults(t, "add_mismatched_currency") {
+		if !peer.Rejected {
+			t.Fatalf("%s accepted cross-currency addition", peer.Peer)
+		}
 	}
 }
