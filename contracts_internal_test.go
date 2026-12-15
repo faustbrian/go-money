@@ -3,7 +3,9 @@ package money
 import (
 	"context"
 	"errors"
+	"math"
 	"math/big"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -365,25 +367,58 @@ func TestCancellationPropagatesFromEveryBoundedArithmeticStage(t *testing.T) {
 	exchange, _ := NewExchangeRate(euro, dollar, rate, time.Now().UTC(), "test")
 	ratios := []integer.Integer{integer.New(1), integer.New(2), integer.New(3)}
 
-	for failAt := 1; failAt <= 30; failAt++ {
-		ctx := &stagedCancellation{failAt: failAt}
-		_, _ = value.EqualSplit(ctx, 3)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = value.Allocate(ctx, ratios)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = value.Mul(ctx, rate)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = value.Quo(ctx, rate)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = value.Ratio(ctx, value)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = AddTax(ctx, value, taxRate, gomath.RoundHalfEven)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = ExtractTax(ctx, value, taxRate, gomath.RoundHalfEven)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = ApplyDiscount(ctx, value, discountRate, gomath.RoundHalfEven)
-		ctx = &stagedCancellation{failAt: failAt}
-		_, _ = Convert(ctx, value, exchange, dollarContext, gomath.RoundHalfEven)
+	operations := []struct {
+		name string
+		run  func(context.Context) (any, error)
+	}{
+		{"EqualSplit", func(ctx context.Context) (any, error) { return value.EqualSplit(ctx, 3) }},
+		{"Allocate", func(ctx context.Context) (any, error) { return value.Allocate(ctx, ratios) }},
+		{"Mul", func(ctx context.Context) (any, error) { return value.Mul(ctx, rate) }},
+		{"Quo", func(ctx context.Context) (any, error) { return value.Quo(ctx, rate) }},
+		{"Ratio", func(ctx context.Context) (any, error) { return value.Ratio(ctx, value) }},
+		{"AddTax", func(ctx context.Context) (any, error) {
+			return AddTax(ctx, value, taxRate, gomath.RoundHalfEven)
+		}},
+		{"ExtractTax", func(ctx context.Context) (any, error) {
+			return ExtractTax(ctx, value, taxRate, gomath.RoundHalfEven)
+		}},
+		{"ApplyDiscount", func(ctx context.Context) (any, error) {
+			return ApplyDiscount(ctx, value, discountRate, gomath.RoundHalfEven)
+		}},
+		{"Convert", func(ctx context.Context) (any, error) {
+			return Convert(ctx, value, exchange, dollarContext, gomath.RoundHalfEven)
+		}},
+	}
+
+	for _, operation := range operations {
+		t.Run(operation.name, func(t *testing.T) {
+			t.Parallel()
+
+			// An uncancelled run counts every cancellation check the
+			// operation makes, so each one below is cancelled in turn.
+			uncancelled := &stagedCancellation{failAt: math.MaxInt}
+			if _, err := operation.run(uncancelled); err != nil {
+				t.Fatalf("uncancelled run error = %v", err)
+			}
+			stages := uncancelled.calls
+			if stages == 0 {
+				t.Fatal("operation never checks its context for cancellation")
+			}
+
+			for failAt := 1; failAt <= stages; failAt++ {
+				result, err := operation.run(&stagedCancellation{failAt: failAt})
+				if !errors.Is(err, context.Canceled) {
+					t.Errorf("failAt %d of %d: error = %v, want context.Canceled", failAt, stages, err)
+				}
+				if !reflect.ValueOf(result).IsZero() {
+					t.Errorf("failAt %d of %d: result = %v, want the zero value", failAt, stages, result)
+				}
+			}
+
+			if _, err := operation.run(&stagedCancellation{failAt: stages + 1}); err != nil {
+				t.Errorf("failAt %d past the last stage: error = %v", stages+1, err)
+			}
+		})
 	}
 }
 
