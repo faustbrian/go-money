@@ -5,6 +5,8 @@ semantic versioning after the first tagged release.
 
 ## Unreleased
 
+## 3.0.1 - 2026-12-15
+
 ### Changed
 
 - Move the govalues/money and Rhymond/go-money benchmarks into the
