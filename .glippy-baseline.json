@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "callee-drops-context",
+      "path": "allocation.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "afd5e255cde79514c10f686dfa22d9899ae4a3c4c2a200e644b69e6e05671cec",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "allocation.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "b9ff4edd32582c1b27db1fa94bf4757d1e0dea051533d68eb9dc0b9f0aab14be",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "conversion.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "b3d901d2126143c2a5f220f2cdac6d09665636e1fad90650e450f888c7b07bce",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "discount.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "26c617e82e0711814d929175579cf17a26eca66ea5d70bd0024652fa6dec5759",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "discount.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "55a6401bcdf9ef5bdbcf51640f4c8241a255e126c911f75103db41d0653b7b99",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "tax.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "21e2dda5e57ff41960fee2e9c24b10322beab1af408f6f772e763fe0ac2eceba",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "tax.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "3d3fd95d55b6e73901b6ed091f8269772f77292b5d51420102b0a4176106d7d0",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "tax.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "4cb9e7883bac7c94a9a4cd3b10256bbef919bb5018d671dcb66994759a5d40af",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "tax.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "94d51e7f01b4645c0e7cc4f8c55e8c69d2faa2e8457e31e087d1057d09a7894f",
+      "count": 1
+    }
+  ]
+}
