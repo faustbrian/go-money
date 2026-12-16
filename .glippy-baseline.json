@@ -16,6 +16,34 @@
       "count": 1
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "allocation.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "b30c20662d5a1020d34fd29992543dfb16a7103e2b537546f2be2a00d317e974",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "amount.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "50792d077fb30bdd7abb0abd6a23aba9ba33e6fb6501a29a317bf866425cba72",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "amount.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "9253b729582f19b85d7fee821691920fb2b98818e01a47bc76150008945547ee",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "amount.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "d2e83afb949f718debe66a97d67ccec81c5673ae5e82837df4acae525773ecf6",
+      "count": 1
+    },
+    {
       "rule_id": "callee-drops-context",
       "path": "conversion.go",
       "message_key": "callee-drops-context",
@@ -35,6 +63,34 @@
       "message_key": "callee-drops-context",
       "source_fingerprint": "55a6401bcdf9ef5bdbcf51640f4c8241a255e126c911f75103db41d0653b7b99",
       "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "encoding/encoding.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "e378c3e06e91b0b1bf18428bd85174e54e033dc7fae6e5d24a52edde47d1bfa5",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "invariant.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "d740a9d5a16d93cfd091d60b4d0105c08479e76fe323cb224f41e04e820b01c2",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "money.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "3943c0d9210f35d7a768855e68e62e8ac83da40ecb035509525cf7452d98a0ef",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "rational_money.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "2d255318979a40c664991b3558cf5e285d4defe196ee19c0da0ab3a166d03256",
+      "count": 2
     },
     {
       "rule_id": "callee-drops-context",
