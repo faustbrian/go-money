@@ -122,12 +122,9 @@ retry state.
 ## Verification
 
 Use ordinary Go tests and a focused two-second active fuzz command from
-[CONTRIBUTING.md](CONTRIBUTING.md#verification). `make check` and `make ci`
-retain the cheap no-float source check and bounded local assurance with public
-Tools v2.5.1. Required CI includes a checkout-only no-float job. Base-free checks
-run deterministic seeds/corpora, not active fuzz campaigns. `make check-full`
-retains the no-float policy and full exact/conservation, fuzz, race, coverage,
-mutation and correctness-gated benchmark assurance for selected risks.
+[CONTRIBUTING.md](CONTRIBUTING.md#verification). Run `scripts/check.sh` for the
+same checks CI runs. CI also runs the no-float source check, the documentation
+check and a fuzz smoke for each fuzz target.
 
 See [docs/api.md](docs/api.md),
 [docs/contexts-and-rounding.md](docs/contexts-and-rounding.md), and
@@ -140,7 +137,3 @@ operational contracts, [executable examples](examples_test.go), and maintainer
 references. See the [FAQ and troubleshooting guide](docs/faq.md),
 [support policy](SUPPORT.md), and [security policy](SECURITY.md) for help and
 reporting routes.
-
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).

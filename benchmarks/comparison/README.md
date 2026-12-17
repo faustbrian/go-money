@@ -13,9 +13,9 @@ This non-releasable module isolates comparison dependencies from the public
   tests compare go-money with that file, so they test the code in the checkout
   on every run.
 
-`make check`, `make ci` and the shared CI workflow run every module with
-`GOWORK=off`. There this module builds against the go-money release named in
-its `go.mod`; it checks the peers, not the checkout's go-money code. After a
+`scripts/check.sh`, which CI runs, builds this module through a temporary
+`go.work` against the go-money code in the checkout. Run it with `GOWORK=off`
+to build against the go-money release named in its `go.mod` instead. After a
 peer upgrade, review the change and regenerate the recorded results from the
 repository root:
 

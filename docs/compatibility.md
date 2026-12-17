@@ -3,8 +3,8 @@
 [Documentation map](index.md) · [Repository README](../README.md)
 [Next: API reference](api.md)
 
-The v3 module path is `github.com/faustbrian/go-money/v3`; its active
-compatibility baseline is `api/v3.txt`. V3 changes only the International
+The v3 module path is `github.com/faustbrian/go-money/v3`; CI checks each pull
+request's exported API against its base with apidiff. V3 changes only the International
 dependency: `currency.Code` and `locale.Tag` in Money's API now come from
 `github.com/faustbrian/go-international/v5`, so update Money and International
 imports together. Calculation, rounding, persistence and wire behaviour match
@@ -16,9 +16,8 @@ International's own v1 to v5 changes for other International packages a
 consumer imports; see its changelog.
 
 Published v2.0.0 requires Go 1.27.0; published v1.0.0 targets Go 1.26.6.
-The released v1 public API remains
-captured byte-for-byte in `api/v1.txt`. Published v2 uses the semantic
-import path `github.com/faustbrian/go-money/v2`; its baseline is `api/v2.txt`.
+Published v2 uses the semantic import path
+`github.com/faustbrian/go-money/v2`.
 
 The v2 boundary is required because rejecting more than
 `MaxMoneyBagEntries` total constructor inputs changes v1 acceptance behavior,
@@ -26,8 +25,8 @@ even when duplicate identities would combine to fewer output entries. Moving
 from v1 required updating imports and reviewing the documented ceilings.
 
 The maintained `go-knapsack/objective/gomoney/v2` and
-`go-knapsack/objective/money/v2` modules and the `go-library-tools` release
-compatibility consumer still select `github.com/faustbrian/go-money` v1.0.0.
+`go-knapsack/objective/money/v2` modules and a release compatibility consumer
+still select `github.com/faustbrian/go-money` v1.0.0.
 Their adoption of Money v3 requires separate consumer review and delivery;
 the released adapters expose nominal Money types, so changing those signatures
 requires their own major-version decision. Frozen historical compatibility
